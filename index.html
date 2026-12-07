@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice & Receipt Generator</title>
+    <link rel="stylesheet" href="nn.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <div class="brand">
+                <div class="brand-icon">
+                     <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+    
+                <div>
+                    <h1>Invoice & Receipt Generator</h1>
+                    <p>Fast • Professional • Easy to Use</p>
+                </div>
+            </div>
+
+            <p class="tagline">Your Business, Our Priority</p>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container">
+
+        <!-- LEFT SIDE: INPUT FORM -->
+        <section class="form-section">
+
+            <h2 class="section-heading">
+                 <i class="fa-solid fa-pen-to-square"></i>
+                 Create Invoice / Receipt
+            </h2>
+
+            <form id="invoiceForm">
+
+                <h3>Business Information</h3>
+
+                <label for="businessName">Business Name:</label>
+                <input type="text" id="businessName"
+                    placeholder="Enter business name">
+
+                <label for="businessAddress">Business Address:</label>
+                <input type="text" id="businessAddress"
+                    placeholder="Enter business address">
+
+                <label for="businessPhone">Phone Number:</label>
+                <input type="tel" id="businessPhone"
+                    placeholder="Enter phone number">
+
+                <label for="businessEmail">Email Address:</label>
+                <input type="email" id="businessEmail"
+                    placeholder="Enter email address">
+
+                <hr>
+
+                <h3>Customer Information</h3>
+
+                <label for="customerName">Customer Name:</label>
+                <input type="text" id="customerName"
+                    placeholder="Enter customer name">
+
+                <label for="customerAddress">Customer Address:</label>
+                <input type="text" id="customerAddress"
+                    placeholder="Enter customer address">
+
+                <hr>
+
+                <h3>Invoice Details</h3>
+
+                <label for="invoiceNumber">Invoice Number:</label>
+                <input type="text" id="invoiceNumber"
+                    placeholder="INV-2026-001">
+
+                <label for="invoiceDate">Invoice Date:</label>
+                <input type="date" id="invoiceDate">
+
+                <label for="vatRate">VAT (%):</label>
+                <input type="number" id="vatRate"
+                    value="7.5" min="0" step="0.01">
+
+                <hr>
+
+                <h3>Item Details</h3>
+
+                <div class="table-wrapper">
+                    <table class="input-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Item Description</th>
+                                <th>Qty</th>
+                                <th>Unit Price (₦)</th>
+                                <th>Total (₦)</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="itemTable">
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="button" id="addItem" class="add-button">
+                    <i class="fa-solid" fa-plus></i>
+                    Add More Item
+                </button>
+
+                <div class="form-total">
+                    Grand Total (₦):
+                    <span id="formGrandTotal">₦0.00</span>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="printInvoice">
+                        <i class="fa-solid" fa-print></i>
+                        print Invoice
+                    </button>
+
+                    <button type="reset" class="reset-button">
+                        <i class="fa-solid" fa-rotate></i>
+                        Reset
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+
+        <!-- RIGHT SIDE: INVOICE PREVIEW -->
+        <section class="invoice-section">
+
+            <div id="invoiceSheet">
+
+                <!-- BUSINESS HEADER -->
+                <div class="invoice-brand">
+
+                    <div class="business-logo">N</div>
+
+                    <div class="business-details">
+                        <h2 id="businessDisplay">
+                            Your Business Name
+                        </h2>
+
+                        <p>Innovative Solutions, Better Tomorrow</p>
+
+                        <p id="phoneDisplay">Phone Number</p>
+                        <p id="emailDisplay">Email Address</p>
+                        <p id="addressDisplay">Business Address</p>
+                    </div>
+
+                </div>
+
+                <h1 class="invoice-title">INVOICE</h1>
+
+                <!-- INVOICE INFORMATION -->
+                <div class="invoice-information">
+
+                    <div>
+                        <p><strong>Invoice No:</strong>
+                            <span id="displayInvoiceNumber">N/A</span>
+                        </p>
+
+                        <p><strong>Date:</strong>
+                            <span id="displayDate">N/A</span>
+                        </p>
+                    </div>
+
+                    <div>
+                        <strong>Bill To:</strong>
+                        <p id="displayCustomer">Customer Name</p>
+                        <p id="customerAddressDisplay">Customer Address</p>
+                    </div>
+
+                </div>
+
+                <!-- PREVIEW TABLE -->
+                <div class="table-wrapper">
+                    <table class="preview-table">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Item Description</th>
+                                <th>Qty</th>
+                                <th>Unit Price (₦)</th>
+                                <th>Total (₦)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="previewItems">
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <!-- TOTALS -->
+                <div class="totals">
+
+                    <p>
+                        Subtotal:
+                        <strong id="subtotal">₦0.00</strong>
+                    </p>
+
+                    <p>
+                        VAT (<span id="displayVatRate">7.5</span>%):
+                        <strong id="vatAmount">₦0.00</strong>
+                    </p>
+
+                    <h3>
+                        Grand Total:
+                        <span id="grandTotal">₦0.00</span>
+                    </h3>
+
+                </div>
+
+                <div class="thankyou">
+                    We appreciate your trust. We look forward to serving you again!
+                </div>
+
+                <div class="terms">
+                    <h4>Terms & Conditions:</h4>
+                    <p>1. Payment is due within 7 days.</p>
+                    <p>2. Thank you for choosing our services.</p>
+                </div>
+
+                <div class="invoice-footer">
+                    Shop Smart • Pay Easy • Grow Together
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Invoice & Receipt Generator | Designed for Business Efficiency</p>
+    </footer>
+
+    <script src="nn.js"></script>
+
+</body>
+</html>
